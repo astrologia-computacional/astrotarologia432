@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astrotarología</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d1a;
+    color: #f0e6ff;
+    font-family: 'Georgia', serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+
+  /* HEADER */
+  h1 {
+    font-size: 2rem;
+    letter-spacing: 0.15em;
+    color: #c9a96e;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  /* TEXTO LANDING */
+  .landing {
+    max-width: 680px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .landing .gancho {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #f0e6ff;
+    margin-bottom: 20px;
+  }
+  .landing .gancho strong {
+    color: #c9a96e;
+  }
+  .landing .cuerpo {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #9b8ab0;
+    font-style: italic;
+  }
+
+  /* DIVISOR */
+  .divisor {
+    width: 60px;
+    height: 1px;
+    background: #4a3f6b;
+    margin: 30px auto;
+  }
+
+  /* SELECTORES */
+  .selectores {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .grupo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  label {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: #c9a96e;
+    text-transform: uppercase;
+  }
+  select {
+    background: #1a1a2e;
+    color: #f0e6ff;
+    border: 1px solid #4a3f6b;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-family: 'Georgia', serif;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  select:focus { border-color: #c9a96e; }
+
+  /* BOTÓN CALCULAR */
+  .btn-calcular {
+    background: linear-gradient(135deg, #4a3f6b, #7b5ea7);
+    color: #f0e6ff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 40px;
+    font-size: 1rem;
+    font-family: 'Georgia', serif;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin: 10px 0 40px;
+  }
+  .btn-calcular:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(123,94,167,0.4);
+  }
+
+  /* ERROR */
+  .error {
+    color: #e07070;
+    font-style: italic;
+    display: none;
+    margin-bottom: 10px;
+  }
+
+  /* RESULTADO */
+  .resultado {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 800px;
+  }
+  .cartas {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .carta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .carta-wrap span {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: #9b8ab0;
+    text-transform: uppercase;
+  }
+  .carta-wrap img {
+    width: 220px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    animation: aparecer 0.6s ease;
+  }
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECCIÓN CTA */
+  .cta-section {
+    text-align: center;
+    max-width: 600px;
+  }
+  .cta-texto {
+    font-size: 1rem;
+    color: #9b8ab0;
+    font-style: italic;
+    margin-bottom: 20px;
+    line-height: 1.7;
+  }
+  .btn-hotmart {
+    background: linear-gradient(135deg, #c9a96e, #a07840);
+    color: #0d0d1a;
+    border: none;
+    border-radius: 10px;
+    padding: 16px 44px;
+    font-size: 1rem;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-hotmart:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(201,169,110,0.4);
+  }
+
+  /* REDES SOCIALES */
+  .redes {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+  .redes a {
+    color: #4a3f6b;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border: 1px solid #4a3f6b;
+    border-radius: 20px;
+    padding: 6px 16px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .redes a:hover {
+    color: #c9a96e;
+    border-color: #c9a96e;
+  }
+
+  /* FOOTER */
+  footer {
+    margin-top: 60px;
+    color: #4a3f6b;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<h1>✦ Astrotarología ✦</h1>
+
+<div class="landing">
+  <p class="gancho">
+    Si la astrología te dice <strong>QUIÉN ERES</strong> y el tarot te muestra <strong>DÓNDE ESTÁS</strong>,
+    imagina poder combinar ambas para descubrir exactamente <strong>QUÉ HACER</strong> con tu vida ahora mismo.
+  </p>
+  <p class="cuerpo">
+    La astrología y el tarot son llaves ancestrales que conectan tu inconsciente personal con el inconsciente colectivo de la humanidad.
+    Traen a la luz lo que tu psique oculta en las sombras para que, al hacerlo consciente, puedas sanarlo, integrarlo
+    y transformarte en tu versión más libre y auténtica.<br><br>
+    La Astrotarología nace de una pregunta: ¿qué ocurre cuando estos dos sistemas no se usan en paralelo, sino como uno solo?
+  </p>
+</div>
+
+<div class="divisor"></div>
+
+<div class="selectores">
+  <div class="grupo">
+    <label>☀ Sol</label>
+    <select id="sol">
+      <option value="">— Elige signo —</option>
+      <option value="aries">Aries</option>
+      <option value="tauro">Tauro</option>
+      <option value="geminis">Géminis</option>
+      <option value="cancer">Cáncer</option>
+      <option value="leo">Leo</option>
+      <option value="virgo">Virgo</option>
+      <option value="libra">Libra</option>
+      <option value="escorpio">Escorpio</option>
+      <option value="sagitario">Sagitario</option>
+      <option value="capricornio">Capricornio</option>
+      <option value="acuario">Acuario</option>
+      <option value="piscis">Piscis</option>
+    </select>
+  </div>
+  <div class="grupo">
+    <label>☽ Luna</label>
+    <select id="luna">
+      <option value="">— Elige signo —</option>
+      <option value="aries">Aries</option>
+      <option value="tauro">Tauro</option>
+      <option value="geminis">Géminis</option>
+      <option value="cancer">Cáncer</option>
+      <option value="leo">Leo</option>
+      <option value="virgo">Virgo</option>
+      <option value="libra">Libra</option>
+      <option value="escorpio">Escorpio</option>
+      <option value="sagitario">Sagitario</option>
+      <option value="capricornio">Capricornio</option>
+      <option value="acuario">Acuario</option>
+      <option value="piscis">Piscis</option>
+    </select>
+  </div>
+  <div class="grupo">
+    <label>⬆ Ascendente</label>
+    <select id="ascendente">
+      <option value="">— Elige signo —</option>
+      <option value="aries">Aries</option>
+      <option value="tauro">Tauro</option>
+      <option value="geminis">Géminis</option>
+      <option value="cancer">Cáncer</option>
+      <option value="leo">Leo</option>
+      <option value="virgo">Virgo</option>
+      <option value="libra">Libra</option>
+      <option value="escorpio">Escorpio</option>
+      <option value="sagitario">Sagitario</option>
+      <option value="capricornio">Capricornio</option>
+      <option value="acuario">Acuario</option>
+      <option value="piscis">Piscis</option>
+    </select>
+  </div>
+</div>
+
+<p class="error" id="error">Por favor selecciona los tres signos.</p>
+<button class="btn-calcular" onclick="calcular()">✦ Revelar mis cartas ✦</button>
+
+<div class="resultado" id="resultado">
+  <div class="cartas" id="cartas"></div>
+
+  <div class="cta-section">
+    <p class="cta-texto">
+      ¿Estos arquetipos resuenan contigo?<br>
+      Descubre cómo leerlos juntos y activar tu potencial con una guía completa de Astrotarología.
+    </p>
+    <a class="btn-hotmart" href="https://hotm.io/C8ZZS72Q" target="_blank">
+      ✦ Quiero conocer mis arquetipos ✦
+    </a>
+    <div class="redes">
+      <a href="https://www.tiktok.com/@reinaoyosam0?_r=1&_t=ZS-94PhEuecvac" target="_blank">▶ TikTok</a>
+      <a href="https://www.youtube.com/channel/UCSjOhF7M-a8mrBKcUMYC5Rg" target="_blank">▶ YouTube</a>
+    </div>
+  </div>
+</div>
+
+<footer>© Astrotarología · Todos los derechos reservados</footer>
+
+<script>
+function calcular() {
+  const sol = document.getElementById('sol').value;
+  const luna = document.getElementById('luna').value;
+  const asc = document.getElementById('ascendente').value;
+  const error = document.getElementById('error');
+  const resultado = document.getElementById('resultado');
+  const cartas = document.getElementById('cartas');
+
+  if (!sol || !luna || !asc) {
+    error.style.display = 'block';
+    resultado.style.display = 'none';
+    return;
+  }
+  error.style.display = 'none';
+
+  const imgs = [
+    { label: '☀ Sol', carpeta: 'sol', signo: sol },
+    { label: '☽ Luna', carpeta: 'luna', signo: luna },
+    { label: '⬆ Ascendente', carpeta: 'ascendente', signo: asc }
+  ];
+
+  cartas.innerHTML = imgs.map(i => `
+    <div class="carta-wrap">
+      <span>${i.label}</span>
+      <img src="imagenes/${i.carpeta}/${i.carpeta}_${i.signo}.jpg" alt="${i.label} en ${i.signo}">
+    </div>
+  `).join('');
+
+  resultado.style.display = 'flex';
+  resultado.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
